@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2612.1.0] - 2026-12-11
+
+- Added `GET /api/v1/sites/{site_id}/insights/call-metrics`
+- Added `GET /api/v1/sites/{site_id}/insights/site/{site_id}/stats`
+- `evpn_options` (`evpn_topology` and `site_setting` schemas): `overlay.as` and `underlay.as_base` maximum raised from `65535` to `4294967293`
+
 ## [2611.1.1] - 2026-11-27
 
 - `GET/PUT /api/v1/orgs/{org_id}/setting` (`org_setting` schema): `switch_mgmt` now uses the shared `switch_mgmt` schema (same as switch, network/switch templates, device profile, and site settings) instead of the org-specific `org_setting_switch_mgmt` schema (removed); added `cli_banner`, `cli_idle_timeout`, `config_revert_timer`, `dhcp_option_fqdn`, `disable_oob_down_alarm`, `enable_hw_resource_monitor`, `fips_enabled`, `local_accounts`, `mxedge_proxy_host`, `mxedge_proxy_port`, `protect_re`, `radius`, `remove_existing_configs`, `root_password`, `tacacs`, and `use_mxedge_proxy`
