@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [2612.1.0] - 2026-12-11
+## [2611.1.2] - 2026-12-14
 
 - Added `GET /api/v1/sites/{site_id}/insights/call-metrics`
 - Added `GET /api/v1/sites/{site_id}/insights/site/{site_id}/stats`
