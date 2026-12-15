@@ -3,11 +3,11 @@ info:
   contact:
     email: tmunzer@juniper.net
     name: Thomas Munzer
-  description: '> Version: **2611.1.2**
+  description: '> Version: **2611.1.3**
 
     >
 
-    > Date: **December 14, 2026**
+    > Date: **December 15, 2026**
 
     <div class="notification"> NOTE:<br>Some important API changes will be introduced.
     Please make sure to read the <a href="https://www.juniper.net/documentation/us/en/software/mist/api/http/guides/important-api-changes">announcements</a>
@@ -51,7 +51,7 @@ info:
     name: MIT
     url: https://raw.githubusercontent.com/tmunzer/Mist-OAS3.0/main/LICENSE
   title: Mist API
-  version: 2611.1.2
+  version: 2611.1.3
   x-logo:
     altText: Juniper-MistAI
     backgroundColor: '#FFFFFF'
@@ -116098,6 +116098,12 @@ components:
           default: false
           description: Only if `mode`!=`dynamic`
           type: boolean
+        family:
+          $ref: '#/components/schemas/switch_port_usage_family'
+          description: 'Switch platform(s) this port usage is applied to. Junos switches
+            use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`,
+            `junos+aoscx` and `all`. Ignored when `mode`==`dynamic`. enum: `aos`,
+            `aoscx`, `all`, `junos`, `junos+aoscx`.'
         guest_network:
           description: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Which network
             to put the device into if the device cannot do dot1x. default is null
@@ -116179,6 +116185,11 @@ components:
           default: false
           description: Only if `mode`!=`dynamic`. Whether Perpetual PoE is enabled;
             keeps PoE state across reboots
+          type: boolean
+        poe_legacy_pd:
+          description: Whether to enable detection of legacy (pre-standard) PoE powered
+            devices on ports using this port usage. Ignored when `poe_disabled`==`true`,
+            when `family`==`junos+aoscx`, or on switch models without legacy PD support
           type: boolean
         poe_priority:
           $ref: '#/components/schemas/poe_priority'
@@ -116380,6 +116391,18 @@ components:
       items:
         type: string
       type: array
+    switch_port_usage_family:
+      description: 'Switch platform(s) this port usage is applied to. enum: `aos`,
+        `aoscx`, `all`, `junos`, `junos+aoscx`'
+      enum:
+      - aos
+      - aoscx
+      - all
+      - junos
+      - junos+aoscx
+      type:
+      - string
+      - 'null'
     switch_port_usage_mac_auth_protocol:
       default: eap-md5
       description: 'Only if `mode`!=`dynamic` and `enable_mac_auth` ==`true`. When
@@ -116591,6 +116614,9 @@ components:
         coa_port:
           $ref: '#/components/schemas/radius_coa_port'
           description: UDP port used for RADIUS Change of Authorization (CoA)
+        enabled:
+          description: Whether port-access RADIUS is enabled
+          type: boolean
         fast_dot1x_timers:
           default: false
           description: Whether fast 802.1X timers are enabled for RADIUS authentication

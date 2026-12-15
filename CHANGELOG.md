@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2611.1.3] - 2026-12-15
+
+- `switch_port_usage` (`device_switch`, `deviceprofile_switch`, `evpn_topology_switch_config`, `network_template` and `site_setting` schemas): added `family` and `poe_legacy_pd`
+- `switch_radius_config` (`device_switch`, `deviceprofile_switch`, `network_template` and `site_setting` schemas): added `enabled`
+
 ## [2611.1.2] - 2026-12-14
 
 - Added `GET /api/v1/sites/{site_id}/insights/call-metrics`
