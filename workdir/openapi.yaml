@@ -3,7 +3,7 @@ info:
   contact:
     email: tmunzer@juniper.net
     name: Thomas Munzer
-  description: '> Version: **2611.1.3**
+  description: '> Version: **2611.1.4**
 
     >
 
@@ -51,7 +51,7 @@ info:
     name: MIT
     url: https://raw.githubusercontent.com/tmunzer/Mist-OAS3.0/main/LICENSE
   title: Mist API
-  version: 2611.1.3
+  version: 2611.1.4
 servers:
 - description: Mist Global 01
   url: https://api.mist.com
@@ -116229,13 +116229,15 @@ components:
           - string
           - 'null'
         server_fail_retry_interval:
-          default: 120
+          anyOf:
+          - default: 120
+            maximum: 65535
+            minimum: 120
+            type: integer
+          - type: string
           description: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Interval,
             in seconds. Sets the wait time before retrying authentication after RADIUS
             failure to reduce client flapping. Range 120-65535
-          maximum: 65535
-          minimum: 120
-          type: integer
         server_reject_network:
           description: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. When RADIUS
             server reject / fails

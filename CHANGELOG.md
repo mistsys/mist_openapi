@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2611.1.4] - 2026-12-15
+
+- `switch_port_usage` (`device_switch`, `deviceprofile_switch`, `evpn_topology_switch_config`, `network_template` and `site_setting` schemas): `server_fail_retry_interval` now also accepts a string
+
 ## [2611.1.3] - 2026-12-15
 
 - `switch_port_usage` (`device_switch`, `deviceprofile_switch`, `evpn_topology_switch_config`, `network_template` and `site_setting` schemas): added `family` and `poe_legacy_pd`
