@@ -99913,6 +99913,9 @@ components:
         num_users:
           $ref: '#/components/schemas/integers'
           description: Number of distinct clients in calls per interval
+      required:
+      - num_calls
+      - num_users
       type: object
     response_site_device_upgrade:
       additionalProperties: false
