@@ -116106,10 +116106,10 @@ components:
           type: boolean
         family:
           $ref: '#/components/schemas/switch_port_usage_family'
-          description: 'Switch platform(s) this port usage is applied to. Junos switches
-            use `junos`, `junos+aoscx` and `all`; AOS-CX switches use `aoscx`, `aos`,
-            `junos+aoscx` and `all`. Ignored when `mode`==`dynamic`. enum: `aos`,
-            `aoscx`, `all`, `junos`, `junos+aoscx`.'
+          description: 'Only if `mode`!=`dynamic`. Switch platform(s) this port usage
+            is applied to. Junos switches use `junos`, `junos+aoscx` and `all`; AOS-CX
+            switches use `aoscx`, `aos`, `junos+aoscx` and `all`. enum: `aos`, `aoscx`,
+            `all`, `junos`, `junos+aoscx`.'
         guest_network:
           description: Only if `mode`!=`dynamic` and `port_auth`==`dot1x`. Which network
             to put the device into if the device cannot do dot1x. default is null
@@ -116193,9 +116193,10 @@ components:
             keeps PoE state across reboots
           type: boolean
         poe_legacy_pd:
-          description: Whether to enable detection of legacy (pre-standard) PoE powered
-            devices on ports using this port usage. Ignored when `poe_disabled`==`true`,
-            when `family`==`junos+aoscx`, or on switch models without legacy PD support
+          description: Only if `mode`!=`dynamic`. Whether to enable detection of legacy
+            (pre-standard) PoE powered devices on ports using this port usage. Ignored
+            when `poe_disabled`==`true`, when `family`==`junos+aoscx`, or on switch
+            models without legacy PD support
           type: boolean
         poe_priority:
           $ref: '#/components/schemas/poe_priority'
