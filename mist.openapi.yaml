@@ -3,7 +3,7 @@ info:
   contact:
     email: tmunzer@juniper.net
     name: Thomas Munzer
-  description: '> Version: **2611.1.4**
+  description: '> Version: **2611.1.5**
 
     >
 
@@ -51,7 +51,7 @@ info:
     name: MIT
     url: https://raw.githubusercontent.com/tmunzer/Mist-OAS3.0/main/LICENSE
   title: Mist API
-  version: 2611.1.4
+  version: 2611.1.5
   x-logo:
     altText: Juniper-MistAI
     backgroundColor: '#FFFFFF'
@@ -104040,12 +104040,16 @@ components:
       description: Additional named Mist Tunnel definitions keyed by tunnel name
       type: object
     site_mxtunnel_ap_subnets:
-      description: List of subnets where we allow AP to establish Mist Tunnels from
-      items:
-        examples:
-        - 0.0.0.0/0
-        type: string
-      type: array
+      anyOf:
+      - items:
+          examples:
+          - 0.0.0.0/0
+          type: string
+        type: array
+      - type: string
+      description: List of subnets where we allow AP to establish Mist Tunnels from.
+        Also accepts an empty string when the Mist UI leaves the field unset (it writes
+        "" instead of null).
     site_mxtunnel_cluster:
       additionalProperties: false
       description: Mist Tunnel peer cluster definition for a site
