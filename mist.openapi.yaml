@@ -104048,8 +104048,8 @@ components:
         type: array
       - type: string
       description: List of subnets where we allow AP to establish Mist Tunnels from.
-        Also accepts an empty string when the Mist UI leaves the field unset
-        (it writes "" instead of null).
+        Also accepts an empty string when the Mist UI leaves the field unset (it writes
+        "" instead of null).
     site_mxtunnel_cluster:
       additionalProperties: false
       description: Mist Tunnel peer cluster definition for a site
